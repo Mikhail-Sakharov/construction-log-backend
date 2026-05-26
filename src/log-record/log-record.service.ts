@@ -1,3 +1,4 @@
+import {Prisma} from '@prisma/client';
 import {Injectable, NotFoundException} from '@nestjs/common';
 import {PrismaService} from '../prisma.service';
 import {CreateLogRecordDto} from './dto/create-log-record.dto';
@@ -16,7 +17,7 @@ export class LogRecordService {
 
   findAll(query: QueryLogRecordDto) {
     const {startDate, endDate} = query;
-    const where: any = {};
+    const where: Prisma.LogRecordWhereInput = {};
 
     if (startDate || endDate) {
       where.date = {};
