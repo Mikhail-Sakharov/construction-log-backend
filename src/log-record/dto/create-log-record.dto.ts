@@ -14,7 +14,7 @@ export class CreateLogRecordDto {
 
   @IsNumber()
   @IsPositive()
-  volume!: Float32Array;
+  volume!: number;
 
   @IsString()
   @IsNotEmpty()
