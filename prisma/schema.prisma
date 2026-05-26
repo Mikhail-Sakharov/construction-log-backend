@@ -14,6 +14,7 @@ datasource db {
 model WorkType {
   id      Int         @id @default(autoincrement())
   name    String      @unique
+  unit    String
   records LogRecord[]
 }
 
@@ -21,7 +22,6 @@ model LogRecord {
   id         Int      @id @default(autoincrement())
   date       DateTime
   volume     Float
-  unit       String
   workerName String
   workTypeId Int
   workType   WorkType @relation(fields: [workTypeId], references: [id])
